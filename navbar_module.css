@@ -1,0 +1,78 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+.main-navbar {
+    border: 1px solid black;
+    display: flex;
+    align-items: center;
+    padding: 20px 90px;
+}
+.nav-left {
+    flex: 1;
+}
+.nav-left a {
+    color: black;
+}
+.nav-center {
+    flex: 1;
+    text-align: center;
+}
+.nav-right {
+    flex: 1;
+    text-align: right;
+    
+}
+.nav-left a {
+    text-decoration: none;
+}
+.nav-item {
+  position: relative; /* ต้องมีเพื่อให้ ::after ทำงาน */
+  font-weight: 600;
+  color: black;
+  padding: 10px 25px;
+  text-decoration: none;
+}
+.nav-right a {
+    background-color: rgb(185, 0, 0);
+    color: white;
+    padding: 13px 30px;
+    text-decoration: none;
+    border-radius: 50px;
+
+    transition: background-color 0.8s ease, color 0.2s ease;
+}
+.nav-top {
+    flex: 1;
+    text-align: right;
+    padding-right: 60px;
+}
+.nav-top {
+    background-color: rgb(185, 0, 0);
+
+}
+.nav-top a img{
+    margin-left: 20px;
+}
+.nav-item::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  width: 0;
+  background-color: rgb(185, 0, 0);
+  transition: width 0.3s ease;
+}
+
+.nav-item.active::after {
+  width: 100%; /* ขยายเต็มความกว้าง */
+}
+
+.nav-item.active {
+  color: rgb(185, 0, 0); /* เปลี่ยนสีตัวอักษร */
+}
+.nav-right a:hover {
+    background-color: black;
+    color: white;
+}
